@@ -49,9 +49,19 @@ const TYPES_BY_EXTENSION: Record<string, string> = {
   gif: 'image/gif',
   webp: 'image/webp',
   pdf: 'application/pdf',
+  heic: 'image/heic',
+  svg: 'image/svg+xml',
   mp4: 'video/mp4',
+  mov: 'video/quicktime',
+  webm: 'video/webm',
   mp3: 'audio/mpeg',
+  m4a: 'audio/mp4',
+  aac: 'audio/aac',
   wav: 'audio/wav',
+  ogg: 'audio/ogg',
+  oga: 'audio/ogg',
+  flac: 'audio/flac',
+  txt: 'text/plain',
 };
 
 // Files are stored encrypted, so the original type comes from the drop's metadata or the name

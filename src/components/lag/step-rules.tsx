@@ -235,7 +235,6 @@ export function StepRules({ draft, update, addFiles, acceptedTerms, setAcceptedT
               ref={fileInput}
               type="file"
               multiple
-              accept="image/*,video/*,application/pdf,.doc,.docx,.txt"
               className="lg-sr-only"
               tabIndex={-1}
               aria-hidden="true"

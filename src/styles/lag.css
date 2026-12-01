@@ -100,6 +100,28 @@
 .lg-drop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 32px; border: 2px dashed var(--lg-line-strong); background: var(--lg-surface); cursor: pointer; width: 100%; text-align: left; }
 .lg-drop:hover, .lg-drop.is-over { border-color: var(--lg-blue); }
 .lg-drop-title { font-size: 20px; font-weight: 600; }
+
+/* Front page: upload first, then the drawn steps */
+.lg-home { padding-top: 32px; }
+.lg-drop-hero { border-color: var(--lg-blue); background: var(--lg-blue-soft); color: var(--lg-ink); padding: 24px 20px; min-height: 112px; }
+.lg-drop-hero svg { color: var(--lg-blue); flex: none; }
+.lg-drop-hero:hover, .lg-drop-hero.is-over { background: #DCE0FF; }
+.lg-drop-hero:focus-visible { outline: 3px solid var(--lg-blue); outline-offset: 3px; }
+.lg-trust { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--lg-ink-2); }
+.lg-trust li { display: flex; gap: 8px; align-items: baseline; }
+.lg-trust li::before { content: '✓'; color: var(--lg-blue); font-weight: 700; }
+/* Phones: one step per swipe, with the next one peeking in */
+.lg-how { list-style: none; margin: 0 calc(-1 * clamp(16px, 4vw, 40px)); padding: 0 clamp(16px, 4vw, 40px) 4px; display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 clamp(16px, 4vw, 40px); -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.lg-how::-webkit-scrollbar { display: none; }
+.lg-how li { scroll-snap-align: start; }
+.lg-how img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; background: #FBFBFA; border: 1px solid var(--lg-line); }
+@media (min-width: 720px) {
+  .lg-home { padding-top: 48px; }
+  .lg-drop-hero { padding: 32px; min-height: 140px; }
+  .lg-drop-hero .lg-drop-title { font-size: 24px; }
+  .lg-trust { flex-direction: row; flex-wrap: wrap; gap: 8px 24px; }
+  .lg-how { margin: 0; padding: 0; grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; gap: 16px; }
+}
 .lg-tpls { display: flex; flex-wrap: wrap; gap: 16px; }
 .lg-tpl { flex: 1 1 340px; display: flex; gap: 18px; padding: 24px; background: var(--lg-surface); border: 1px solid var(--lg-line); text-align: left; cursor: pointer; }
 .lg-tpl:hover:not(:disabled) { border-color: var(--lg-ink); }

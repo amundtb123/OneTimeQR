@@ -48,14 +48,62 @@ export function StepStart({ onPick }: StepStartProps) {
   }, [onPick]);
 
   return (
-    <main className="lg-wrap lg-main">
+    <main className="lg-wrap lg-main lg-home">
       <div className="lg-stack">
-        <div className="lg-eyebrow">{t('lag.step', { n: 1 })}</div>
         <h1 className="lg-h1">{t('lag.start.title')}</h1>
         <p className="lg-lead">{t('lag.start.lead')}</p>
       </div>
 
-      {/* The quickest way to try it: a short message, no file and no account */}
+      <div className="lg-stack" style={{ gap: 14 }}>
+        <button
+          type="button"
+          className={`lg-drop lg-drop-hero${over ? ' is-over' : ''}`}
+          onClick={() => fileInput.current?.click()}
+          onDragEnter={(e) => { e.preventDefault(); setOver(true); }}
+          onDragOver={(e) => e.preventDefault()}
+          onDragLeave={() => setOver(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setOver(false);
+            const files = Array.from(e.dataTransfer.files);
+            if (files.length > 0) onPick('once', { files });
+          }}
+        >
+          <span className="lg-row" style={{ gap: 18, flexWrap: 'nowrap' }}>
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+              <path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4" />
+            </svg>
+            <span className="lg-stack" style={{ gap: 2 }}>
+              <span className="lg-drop-title">{t('lag.start.drop')}</span>
+              <span className="lg-muted" style={{ fontSize: 15 }}>{t('lag.start.dropHint')}</span>
+            </span>
+          </span>
+        </button>
+        <ul className="lg-trust">
+          {(t('lag.start.trust', { returnObjects: true }) as string[]).map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      </div>
+
+      {/* How it works, in four drawn steps: a swipeable strip on phones, a grid on wider screens */}
+      <section className="lg-stack" style={{ gap: 14 }} aria-labelledby="lg-how-title">
+        <h2 id="lg-how-title" className="lg-h2">{t('lag.start.howTitle')}</h2>
+        <ol className="lg-how">
+          {(t('lag.start.howSteps', { returnObjects: true }) as string[]).map((alt, i) => (
+            <li key={alt}>
+              <img
+                src={`/slik-virker-det/steg-${i + 1}-${i18n.language === 'no' ? 'no' : 'en'}.webp`}
+                alt={alt}
+                loading={i < 2 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* No file? A short message works too, with no account */}
       <form
         className="lg-card"
         style={{ gap: 12 }}
@@ -82,36 +130,10 @@ export function StepStart({ onPick }: StepStartProps) {
         </div>
       </form>
 
-      <button
-        type="button"
-        className={`lg-drop${over ? ' is-over' : ''}`}
-        onClick={() => fileInput.current?.click()}
-        onDragEnter={(e) => { e.preventDefault(); setOver(true); }}
-        onDragOver={(e) => e.preventDefault()}
-        onDragLeave={() => setOver(false)}
-        onDrop={(e) => {
-          e.preventDefault();
-          setOver(false);
-          const files = Array.from(e.dataTransfer.files);
-          if (files.length > 0) onPick('once', { files });
-        }}
-      >
-        <span className="lg-row" style={{ gap: 18, flexWrap: 'nowrap' }}>
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-            <path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4" />
-          </svg>
-          <span className="lg-stack" style={{ gap: 2 }}>
-            <span className="lg-drop-title">{t('lag.start.drop')}</span>
-            <span className="lg-muted" style={{ fontSize: 15 }}>{t('lag.start.dropHint')}</span>
-          </span>
-        </span>
-        <span className="lg-link" style={{ fontSize: 15 }}>{t('lag.start.orTemplate')} ↓</span>
-      </button>
       <input
         ref={fileInput}
         type="file"
         multiple
-        accept="image/*,video/*,application/pdf,.doc,.docx,.txt"
         className="lg-sr-only"
         tabIndex={-1}
         aria-hidden="true"
@@ -122,6 +144,10 @@ export function StepStart({ onPick }: StepStartProps) {
         }}
       />
 
+      <div className="lg-stack" style={{ gap: 4 }}>
+        <h2 className="lg-h2">{t('lag.start.tplTitle')}</h2>
+        <p className="lg-muted" style={{ margin: 0 }}>{t('lag.start.tplLead')}</p>
+      </div>
       <div className="lg-tpls">
         {TEMPLATES.map((tpl) => (
           <button key={tpl.id} type="button" className="lg-tpl" disabled={tpl.soon} onClick={() => onPick(tpl.id)}>
